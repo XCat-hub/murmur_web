@@ -1,5 +1,15 @@
 # 修改历史
 
+## 2026-12-03 拆开 Pages 的构建和发布，避开产物列表延迟
+
+**需求**：第一次发布失败。上传站点包成功后，同一步里的部署立刻去查产物，列表还是空的，Android 页面没有上线。
+
+**方案**：`pages.yml` 分成 `build` 和 `deploy` 两个任务。`deploy` 依赖 `build` 完成后再查产物。拷贝的文件不变，仍包含 Android 两页和原来的 iOS 页面。
+
+**涉及文件**：`.github/workflows/pages.yml`、`history.md`。
+
+---
+
 ## 2026-12-03 发布 Android 法律页，并让 Android 客户端打开它们
 
 **需求**：把 Android 隐私政策和服务条款发布到 GitHub Pages，并让 Android 客户端打开这两个地址。iOS 客户端继续打开原来的页面。
