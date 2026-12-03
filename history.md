@@ -31,7 +31,7 @@
 - 隐私政策：`https://xcat-hub.github.io/murmur_web/privacy-android.html`
 - 服务条款：`https://xcat-hub.github.io/murmur_web/terms-android.html`
 
-线上要等这次改动发布到 GitHub Pages 后，这两个地址才能打开。应用里的 `LegalUrls` 仍指向 iOS 页，本次未改。
+线上要等这次改动发布到 GitHub Pages 后，这两个地址才能打开。Android 客户端改为打开这两个地址，见上一条。
 
 ---
 
