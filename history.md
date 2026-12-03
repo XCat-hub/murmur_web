@@ -1,5 +1,40 @@
 # 修改历史
 
+## 2026-12-03 发布 Android 法律页，并让 Android 客户端打开它们
+
+**需求**：把 Android 隐私政策和服务条款发布到 GitHub Pages，并让 Android 客户端打开这两个地址。iOS 客户端继续打开原来的页面。
+
+**方案**：
+
+- `pages.yml` 的拷贝列表加上 `privacy-android.html` 和 `terms-android.html`。原先只拷贝 iOS 的 `privacy.html` 和 `terms.html`，新页面不会被发布。
+- `aifriend` 的 `LegalUrls` 改为按平台取值：Android 用 `privacy-android.html` / `terms-android.html`，iOS 及其他平台仍用 `privacy.html` / `terms.html`。设置、付费墙、云端说明的调用点不用改。
+
+**涉及文件**：`murmur_web/.github/workflows/pages.yml`、`murmur_web/history.md`；`aifriend/lib/core/legal_urls.dart`、`aifriend/history.md`。
+
+---
+
+## 2026-12-03 Android 隐私政策与服务条款单独成页
+
+**需求**：为 Android 版单独准备隐私政策和服务条款，URL 与现有 iOS 页面分开。
+
+**方案**：
+
+- 新增 `privacy-android.html`、`terms-android.html`。现有 `privacy.html`、`terms.html` 仍是 iOS 页面，正文未改。首页也不加 Android 入口，避免 App Store 审核页重新出现 Android。
+- Android 页按当前应用写：包名 `dd.journal.murmur`；登录为 Google 账号；备份是 Google 云端硬盘的应用数据文件夹（`appDataFolder`），含加密日记库、密钥字段和图片，可在设置里单独删除；订阅是 Google Play 的随想+ 年订，试用需付款方式、每个 Google 账号一次，免费额度是每月 1 篇可获回应、每月最多 3 次生成，订阅后每天最多 20 次。
+- AI 路径、地图瓦片、本地加密、不出售数据，与 iOS 页一致。权限按 Android 清单补了相册/相机、位置、生物识别解锁，并写明不申请系统通知。
+- `sitemap.xml` 加入这两个地址。
+
+**涉及文件**：`privacy-android.html`、`terms-android.html`、`sitemap.xml`、`history.md`。
+
+**Play Console 填写**：
+
+- 隐私政策：`https://xcat-hub.github.io/murmur_web/privacy-android.html`
+- 服务条款：`https://xcat-hub.github.io/murmur_web/terms-android.html`
+
+线上要等这次改动发布到 GitHub Pages 后，这两个地址才能打开。应用里的 `LegalUrls` 仍指向 iOS 页，本次未改。
+
+---
+
 ## 2026-10-28 去掉 Android 相关表述
 
 **需求**：官网不再出现 Android 信息（含 Google Play、包名 `dd.journal.murmur`、Google 登录与 Android 云恢复等）。
